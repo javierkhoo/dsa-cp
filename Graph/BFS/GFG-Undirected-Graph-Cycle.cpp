@@ -1,6 +1,8 @@
 // GFG          : Undirected Graph Cycle
 // Problem Link : https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1
 
+// Intuition: Adding a non-tree edge between two vertices of a tree creates a cycle.
+
 // Approach (BFS)
 // T.C : O(V + E)
 // S.C : O(V)
@@ -9,6 +11,7 @@ public:
     bool bfs(int u, vector<vector<int>>& adj, vector<bool>& visited) {
         queue<pair<int, int>> que; // {node, parent}
         que.push({u, -1});
+        visited[u] = true;
         
         while(!que.empty()) {
             int size = que.size();
@@ -16,12 +19,13 @@ public:
             while(size--) {
                 auto [v, parent] = que.front();
                 que.pop();
-                visited[v] = true;
                 
                 for(int ngbr : adj[v]) {
                     if(ngbr == parent) continue;
                     if(visited[ngbr]) return true;
+                    
                     que.push({ngbr, v});
+                    visited[ngbr] = true;
                 }
             }
         }
