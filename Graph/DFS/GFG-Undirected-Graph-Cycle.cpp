@@ -1,6 +1,8 @@
 // GFG          : Undirected Graph Cycle
 // Problem Link : https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1
 
+// Intuition: Adding a non-tree edge between two vertices of a tree creates a cycle.
+
 // Approach (DFS)
 // T.C : O(V + E)
 // S.C : O(V)
